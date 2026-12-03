@@ -5,8 +5,10 @@
 > además de los casos de prueba asociados (camino feliz, negativo y de límites).
 
 **Proyecto base:** aplicación web "Gestión de Tareas" (login + CRUD de tareas).
-**Repositorio:** [enlace a GitHub]
-**Tablero:** [enlace a Jira / Azure DevOps]
+**Repositorio:** <https://github.com/lorf543/tarea4-selenium>
+**Documentación:** este documento (`docs/historias_usuario.md`) — el tablero
+de Jira/Azure DevOps no está disponible (plan gratuito expirado / sin tarjeta
+para Azure), por lo que las historias se documentan en el repositorio.
 
 ---
 

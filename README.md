@@ -66,6 +66,10 @@ tarea4-selenium/
 
 ## Historias de usuario y cobertura
 
+Las 5 historias de usuario con **criterios de aceptación y rechazo** están
+documentadas en [`docs/historias_usuario.md`](docs/historias_usuario.md)
+(cada historia incluye sus casos de prueba: camino feliz, negativo y límites).
+
 | Historia | Flujo | Casos de prueba |
 |----------|-------|-----------------|
 | HU-01 | Inicio de sesión | Feliz + Negativo + Límites |
@@ -75,11 +79,10 @@ tarea4-selenium/
 | HU-05 | Eliminar tarea (Delete) | Feliz + Negativo + Límites |
 
 Detalle de criterios de aceptación y rechazo en
-[`docs/historias_usuario.md`](docs/historias_usuario.md)
-(publicar en Jira o Azure DevOps).
+[`docs/historias_usuario.md`](docs/historias_usuario.md).
 
 ## Entregables
 
-- **Repositorio:** [enlace a GitHub — pendiente]
-- **Tablero Jira/Azure DevOps:** [enlace — pendiente]
-- **Video demostrativo (YouTube):** [enlace — pendiente]
+- **Repositorio de código:** <https://github.com/lorf543/tarea4-selenium>
+- **Historias de usuario:** [`docs/historias_usuario.md`](docs/historias_usuario.md)
+- **Video demostrativo (YouTube):** [pendiente de publicación]
