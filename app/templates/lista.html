@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Mis tareas · Gestión de Tareas{% endblock %}
+{% block content %}
+
+<section class="grid">
+  <!-- Formulario de creación (HU-02) -->
+  <div class="card">
+    <h2>Nueva tarea</h2>
+    <form id="form-crear" method="post" action="{{ url_for('crear_tarea') }}">
+      <label for="titulo">Título *</label>
+      <input type="text" id="titulo" name="titulo" placeholder="Ej: Comprar víveres">
+
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" rows="3" placeholder="Detalles de la tarea"></textarea>
+
+      <label for="prioridad">Prioridad</label>
+      <select id="prioridad" name="prioridad">
+        {% for p in prioridades %}
+        <option value="{{ p }}" {% if p == 'media' %}selected{% endif %}>{{ p | capitalize }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" id="btn-crear" class="btn btn-primary">Crear tarea</button>
+    </form>
+  </div>
+
+  <!-- Listado y búsqueda (HU-03) -->
+  <div class="card">
+    <h2>Mis tareas</h2>
+
+    <form id="form-busqueda" method="get" action="{{ url_for('lista_tareas') }}">
+      <div class="search-row">
+        <input type="text" id="busqueda" name="q" value="{{ query }}" placeholder="Buscar por título o descripción">
+        <button type="submit" id="btn-buscar" class="btn">Buscar</button>
+      </div>
+    </form>
+
+    {% if error_busqueda %}
+      <div id="error-busqueda" class="alert alert-danger">{{ error_busqueda }}</div>
+    {% endif %}
+
+    {% if buscando and not error_busqueda and not tareas %}
+      <div id="no-results" class="alert alert-warning">
+        No se encontraron tareas que coincidan con su búsqueda.
+      </div>
+    {% endif %}
+
+    <table id="lista-tareas">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Prioridad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tareas %}
+        <tr class="task-row" data-id="{{ t.id }}">
+          <td class="titulo">{{ t.titulo }}</td>
+          <td class="descripcion">{{ t.descripcion or '—' }}</td>
+          <td class="prioridad prioridad-{{ t.prioridad }}">{{ t.prioridad | capitalize }}</td>
+          <td class="acciones">
+            <a class="btn btn-small btn-editar" href="{{ url_for('editar_tarea', tid=t.id) }}">Editar</a>
+            <a class="btn btn-small btn-eliminar" href="{{ url_for('eliminar_tarea', tid=t.id) }}">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if not tareas and not buscando %}
+      <div id="empty-state" class="alert alert-info">No hay tareas registradas.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

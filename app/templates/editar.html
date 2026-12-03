@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Editar tarea · Gestión de Tareas{% endblock %}
+{% block content %}
+
+<section class="card">
+  <h2>Editar tarea #{{ tarea.id }}</h2>
+
+  {% if error %}
+    <div id="error-msg" class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <form id="form-editar" method="post" action="{{ url_for('editar_tarea', tid=tarea.id) }}">
+    <label for="titulo">Título *</label>
+    <input type="text" id="titulo" name="titulo" value="{{ tarea.titulo }}">
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="3">{{ tarea.descripcion or '' }}</textarea>
+
+    <label for="prioridad">Prioridad</label>
+    <select id="prioridad" name="prioridad">
+      {% for p in prioridades %}
+      <option value="{{ p }}" {% if p == tarea.prioridad %}selected{% endif %}>{{ p | capitalize }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="actions-row">
+      <button type="submit" id="btn-actualizar" class="btn btn-primary">Guardar cambios</button>
+      <a id="btn-cancelar" class="btn" href="{{ url_for('lista_tareas') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

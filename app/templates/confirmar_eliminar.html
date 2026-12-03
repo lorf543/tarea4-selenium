@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Eliminar tarea · Gestión de Tareas{% endblock %}
+{% block content %}
+
+<section class="card">
+  <h2>Confirmar eliminación</h2>
+  <p>¿Está seguro de que desea eliminar la tarea <strong id="titulo-eliminar">{{ tarea.titulo }}</strong>?
+     Esta acción no se puede deshacer.</p>
+
+  <div class="actions-row">
+    <form method="post" action="{{ url_for('eliminar_tarea', tid=tarea.id) }}">
+      <button type="submit" id="btn-confirmar-eliminar" class="btn btn-danger">Sí, eliminar</button>
+    </form>
+    <a id="btn-cancelar-eliminar" class="btn" href="{{ url_for('lista_tareas') }}">Cancelar</a>
+  </div>
+</section>
+{% endblock %}
