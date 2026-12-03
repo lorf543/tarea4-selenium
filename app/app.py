@@ -69,6 +69,11 @@ def validar_descripcion(descripcion):
 # ---------------------------------------------------------------------------
 # Rutas de autenticación (HU-01)
 # ---------------------------------------------------------------------------
+@app.route("/")
+def inicio():
+    return redirect(url_for("login"))
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = None
